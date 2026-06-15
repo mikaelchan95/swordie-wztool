@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Locate the built tool relative to this script, but run in the user's CWD
+# (so a bare name like "Character" resolves against ./wz/).
+here="$(cd "$(dirname "$0")" && pwd)"
+if [ -f "$here/target/wztool.jar" ]; then
+  exec java -jar "$here/target/wztool.jar" "$@"
+elif [ -d "$here/out" ]; then
+  exec java -cp "$here/out" net.swordie.ms.cli.WzTool "$@"
+fi
+echo "wztool: not built yet - run 'mvn package' (or see README.md for the javac build)" >&2
+exit 1

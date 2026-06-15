@@ -1,0 +1,20 @@
+# build output
+target/
+out/
+build/
+*.class
+
+# MapleStory client assets — Nexon-owned, never commit
+wz/
+dat/
+resources/
+
+# extraction output (may contain Nexon assets)
+wz-extract/
+*.png
+*.mp3
+
+# IDE
+.idea/
+*.iml
+.vscode/
